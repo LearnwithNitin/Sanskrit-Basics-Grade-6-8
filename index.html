@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><!-- Primary SEO Meta Tags -->
+<html lang="hi"><head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+<meta charset="UTF-8"><!-- Primary SEO Meta Tags -->
 <title>Sanskrit Basics Quiz (Grades 6–8) | Free Interactive Grammar Game</title>
 <meta name="title" content="Sanskrit Basics Quiz (Grades 6–8) | Free Interactive Grammar Game">
 <meta name="description" content="Practice NCERT & CBSE Class 6, 7, and 8 Sanskrit grammar online for free! Interactive quiz covering Vibhakti, Dhatu Roop, Shabd Roop, and basics by LearnwithNitin.">
@@ -131,7 +133,7 @@ const K="lwn_sanskrit_v2";let P={};
 function load(){try{const o=JSON.parse(localStorage.getItem(K));P=o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){P={}}}
 function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 const gp=(m,l)=>{const x=P[m+"-"+l];return x&&typeof x==="object"?x:null};
-function build(m,l){const out=[],seen=new Set(),add=q=>{if(q&&q.o.length>=3&&q.a>=0&&!seen.has(q.q)){seen.add(q.q);out.push(q)}};sh(M[m].b[l]).forEach(x=>add(mk(x[0],x[1],x[3],x[2])));for(let t=0;out.length<10&&t<300;t++)add(M[m].g(l));return sh(out).slice(0,10)}
+function build(m,l){gcEvent('sanskrit-started','Sanskrit quiz started');const out=[],seen=new Set(),add=q=>{if(q&&q.o.length>=3&&q.a>=0&&!seen.has(q.q)){seen.add(q.q);out.push(q)}};sh(M[m].b[l]).forEach(x=>add(mk(x[0],x[1],x[3],x[2])));for(let t=0;out.length<10&&t<300;t++)add(M[m].g(l));return sh(out).slice(0,10)}
 /* ---------- इंटरफ़ेस ---------- */
 if(typeof document!=="undefined"){
 const $=(t,p,...k)=>{const e=document.createElement(t);for(const x in p||{}){if(p[x]==null)continue;x==="c"?e.className=p[x]:x==="on"?e.onclick=p[x]:e.setAttribute(x,p[x])}k.flat(Infinity).forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e};
@@ -147,10 +149,12 @@ function mod(){const m=M[S.m],l=S.l,p=gp(S.m,l);app.append($("button",{c:"btn s"
 $("div",{c:"card"},$("h3",{},"१. समझें"),$("p",{},m.w)),$("div",{c:"card"},$("h3",{},"२. नियम जानें"),$("div",{c:"rule"},m.r)),$("div",{c:"card"},$("h3",{},"३. तालिका देखें"),m.t.map(t=>[$("b",{},t[0]),tbl(t[1],t[2])])),$("div",{c:"card"},$("h3",{},"४. उदाहरण समझें"),m.e.map(x=>$("p",{},$("span",{c:"sk"},x[0]),$("br"),x[1]))),
 $("div",{c:"card"},$("h3",{},"५. अभ्यास करें और अपनी समझ जाँचें"),$("p",{},p?`आपका सर्वश्रेष्ठ अंक: ${p.best} / ${p.tot}। प्रयास: ${p.tries}`:"इस स्तर के प्रश्न अभी हल नहीं किए।"),$("button",{c:"btn g",on:()=>go("quiz",{qs:build(S.m,l),i:0,sc:0,pk:null})},"प्रश्नोत्तरी शुरू करें")))}
 function quiz(){const q=S.qs[S.i],n=S.qs.length,a=S.pk!==null;app.append($("div",{c:"row"},$("b",{},`${M[S.m].n} • ${LV[S.l]}`),$("span",{},`अंक: ${S.sc}`)),$("div",{c:"bar"},$("i",{style:`width:${(S.i+(a?1:0))/n*100}%`})),$("div",{c:"card"},$("p",{c:"note"},`प्रश्न ${S.i+1} / ${n}`),$("p",{c:"t"},q.q),q.o.map((o,i)=>$("button",{c:"opt"+(a?(i==q.a?" ok":i==S.pk?" no":""):""),disabled:a?"":null,on:()=>{if(S.pk!==null)return;S.pk=i;if(i==q.a)S.sc++;draw()}},String.fromCharCode(65+i)+". "+o)),a&&$("div",{c:"fb "+(S.pk==q.a?"ok":"no")},$("b",{},S.pk==q.a?"✓ बिल्कुल सही! ":"✗ सही उत्तर: "+q.o[q.a]+"। "),q.w)),
-$("div",{c:"row"},$("button",{c:"btn s",on:()=>go("quiz",{qs:build(S.m,S.l),i:0,sc:0,pk:null})},"फिर से शुरू करें"),a&&$("button",{c:"btn",on:()=>{if(S.i+1<n){S.i++;S.pk=null;draw()}else{const o=gp(S.m,S.l)||{best:0,tries:0};P[S.m+"-"+S.l]={best:Math.max(o.best||0,S.sc),tot:n,tries:(o.tries||0)+1};save();go("res")}}},S.i+1<n?"अगला प्रश्न →":"परिणाम देखें")))}
+$("div",{c:"row"},$("button",{c:"btn s",on:()=>go("quiz",{qs:build(S.m,S.l),i:0,sc:0,pk:null})},"फिर से शुरू करें"),a&&$("button",{c:"btn",on:()=>{if(S.i+1<n){S.i++;S.pk=null;draw()}else{const o=gp(S.m,S.l)||{best:0,tries:0};P[S.m+"-"+S.l]={best:Math.max(o.best||0,S.sc),tot:n,tries:(o.tries||0)+1};save();gcEvent('sanskrit-completed','Sanskrit quiz completed');go("res")}}},S.i+1<n?"अगला प्रश्न →":"परिणाम देखें")))}
 function res(){const n=S.qs.length,pc=S.sc/n*100,msg=pc>=90?"शाबाश! आप संस्कृत के सितारे हैं! 🌟":pc>=70?"बहुत बढ़िया! थोड़ा और अभ्यास करें।":pc>=40?"अच्छा प्रयास! तालिका और नियम फिर पढ़ें।":"कोई बात नहीं, हर गलती से सीख मिलती है। पाठ दोबारा पढ़कर फिर कोशिश करें!";
 app.append($("div",{c:"card",style:"text-align:center"},$("h2",{},"परिणाम"),$("div",{c:"big"},S.sc+" / "+n),$("p",{},msg),$("p",{c:"note"},"यह पाठ पूरा हुआ और आपकी प्रगति सुरक्षित हो गई।"),$("div",{c:"row",style:"justify-content:center"},$("button",{c:"btn g",on:()=>go("quiz",{qs:build(S.m,S.l),i:0,sc:0,pk:null})},"नए प्रश्न"),$("button",{c:"btn s",on:()=>go("mod")},"पाठ पर लौटें"),$("button",{c:"btn s",on:()=>go("home")},"मुख्य पृष्ठ"))))}
 const hb=document.getElementById("homeBtn");hb.onclick=()=>{if(S.v==="quiz"&&S.pk===null&&S.i>0&&!confirm("प्रश्नोत्तरी बीच में छोड़कर मुख्य पृष्ठ पर जाएँ?"))return;go("home")};
 function draw(){hb.hidden=S.v==="home";app.replaceChildren();({home,mod,quiz,res})[S.v]()}
 load();draw()}
-</script></body></html>
+</script><script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body></html>
